@@ -1,8 +1,8 @@
 """
 silence_v2_stimuli.py — stimulus generator for the silence probe v2 (Task 2.4b, W2).
 
-    python silence_v2_stimuli.py            # writes primary + banked, prints hashes
-    python silence_v2_stimuli.py --show A1  # print every prompt for one cell
+    python stimuli/silence_v2_stimuli.py            # writes primary + banked, prints hashes
+    python stimuli/silence_v2_stimuli.py --show A1  # print every prompt for one cell
 
 Three active conditions on an identical underlying record:
 

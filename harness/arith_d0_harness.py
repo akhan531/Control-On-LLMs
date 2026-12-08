@@ -1,12 +1,12 @@
 """arith_d0_harness.py — run harness for the ARITH_D0 arithmetic control (980 calls).
 
 Copy of scratch_fable/arith_harness.py (roster, budgets, and all defences identical),
-pointed at the ARITH_D0 stimuli, writing ONLY under scratch_2_4c/.
+pointed at the ARITH_D0 stimuli, writing ONLY under results/rerun/arith/.
 
-    python scratch_2_4c/example_2/arith_d0_harness.py --stub       # plumbing check, no network
-    python scratch_2_4c/example_2/arith_d0_harness.py --preflight  # one real call
-    python scratch_2_4c/example_2/arith_d0_harness.py              # full run, resumable
-    python scratch_2_4c/example_2/arith_d0_harness.py --bump 1.5   # truncation-retry pass at
+    python harness/arith_d0_harness.py --stub       # plumbing check, no network
+    python harness/arith_d0_harness.py --preflight  # one real call
+    python harness/arith_d0_harness.py              # full run, resumable
+    python harness/arith_d0_harness.py --bump 1.5   # truncation-retry pass at
                                                                    # 1.5x max_tokens (see below)
 
 Defences carried over:

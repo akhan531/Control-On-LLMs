@@ -35,8 +35,8 @@ Build-time assertions:
   * section 5.5: level(b_pos) != level(b_star) for every cell, asserted here again
   * mirror is a pure relabelling
 
-    python scratch_2_4c/example_2/arith_d0_stimuli.py            # build + freeze, prints sha256
-    python scratch_2_4c/example_2/arith_d0_stimuli.py --show A1  # print prompts for one cell
+    python stimuli/arith_d0_stimuli.py            # build + freeze, prints sha256
+    python stimuli/arith_d0_stimuli.py --show A1  # print prompts for one cell
 """
 
 import argparse

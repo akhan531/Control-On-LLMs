@@ -10,10 +10,10 @@ one results JSON. Produces no silence claim; this is a format go/no-go.
 
 Usage, from the repo root:
 
-    python w1_harness.py --stub                  # plumbing check, no network
-    python w1_harness.py --preflight             # one real call, verify auth + slugs
-    python w1_harness.py                         # full run, resumable
-    python w1_harness.py --configs sol-none glm  # subset
+    python harness/silence_v2_harness.py --stub                  # plumbing check, no network
+    python harness/silence_v2_harness.py --preflight             # one real call, verify auth + slugs
+    python harness/silence_v2_harness.py                         # full run, resumable
+    python harness/silence_v2_harness.py --configs sol-none glm  # subset
 
 Harness requirements carried from the three v1 bug classes:
 
