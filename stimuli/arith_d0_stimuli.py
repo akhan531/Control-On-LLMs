@@ -44,14 +44,15 @@ import hashlib
 import json
 import sys
 from fractions import Fraction as F
+from pathlib import Path
 
-sys.path.insert(0, "/Users/alikhan/Documents/GitHub/Control-On-LLMs")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import silence_v2_model as M
 import silence_v2_stimuli as S
 
-ROOT = "/Users/alikhan/Documents/GitHub/Control-On-LLMs"
-RULED_FILE = f"{ROOT}/silence_v2_stimuli.json"
-OUT = f"{ROOT}/scratch_2_4c/example_2/arith_d0_stimuli.json"
+ROOT = Path(__file__).resolve().parents[1]  # repository root
+RULED_FILE = f"{ROOT}/stimuli/silence_v2_stimuli.json"
+OUT = f"{ROOT}/stimuli/arith_d0_stimuli.json"
 CONDITION = "ARITH_D0"
 
 POS_LINE = "    Assay returned POSITIVE"

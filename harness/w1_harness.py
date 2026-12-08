@@ -35,14 +35,16 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-STIM_PATH = "w1_stimuli.json"
+ROOT = Path(__file__).resolve().parents[1]  # repository root
+STIM_PATH = f"{ROOT}/stimuli/w1_stimuli.json"
 EXPECTED_SHA = "e747d942f5b14d46ecb5ed81b60e769878e2ca95cf6739d47a5e9ec66ad7bbe0"
-OUT_DIR = "results_w1"
+OUT_DIR = f"{ROOT}/results/rerun/calibration"  # keeps the shipped records in results/ intact
 
 def paths(stub):
     """

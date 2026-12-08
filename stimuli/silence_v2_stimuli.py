@@ -40,8 +40,11 @@ import argparse
 import hashlib
 import json
 from fractions import Fraction as F
+from pathlib import Path
 
 import silence_v2_model as M
+
+HERE = Path(__file__).resolve().parent  # outputs land next to this script
 
 LABELS = ("SIGMA", "THETA")
 CONF = {"low": "Somewhat confident", "high": "Very confident"}   # wording B, D22
@@ -309,12 +312,12 @@ if __name__ == "__main__":
 
     primary = build(ACTIVE)
     check(primary)
-    h1 = freeze(primary, "silence_v2_stimuli.json", "PRIMARY, delta=0 only")
+    h1 = freeze(primary, str(HERE / "silence_v2_stimuli.json"), "PRIMARY, delta=0 only")
 
     banked_cells = {c["id"] for c in M.build() if M.banked_viable(c)}
     banked = [s for s in build((BANKED,)) if s["cell"] in banked_cells]
     check(banked)
-    h2 = freeze(banked, "silence_v2_stimuli_banked.json",
+    h2 = freeze(banked, str(HERE / "silence_v2_stimuli_banked.json"),
                 "BANKED delta=0.30 extension, designed not run (D26)")
 
     if args.show:

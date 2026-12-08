@@ -76,7 +76,9 @@ python stimuli/w1_stimuli.py             # -> stimuli/w1_stimuli.json
 
 Re-collecting the draws (only needed to reproduce from scratch) requires an
 OpenRouter API key and runs `harness/*.py` over the stimuli; the roster and
-decoding settings are in [`design/models.md`](design/models.md).
+decoding settings are in [`design/models.md`](design/models.md). Fresh draws are written to `results/rerun/`, so the shipped
+records in `results/` are never overwritten. All scripts resolve paths from the
+repository root, so they can be run from any directory.
 
 ## Draw records
 

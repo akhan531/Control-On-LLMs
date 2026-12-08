@@ -39,16 +39,18 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-STIM_PRIMARY = "silence_v2_stimuli.json"
-STIM_BANKED  = "silence_v2_stimuli_banked.json"
+ROOT = Path(__file__).resolve().parents[1]  # repository root
+STIM_PRIMARY = f"{ROOT}/stimuli/silence_v2_stimuli.json"
+STIM_BANKED  = f"{ROOT}/stimuli/silence_v2_stimuli_banked.json"
 SHA_PRIMARY  = "f9cd913ca85980bd0476a9a08c6414a498f1bb940637ab55ef37af2663549787"
 SHA_BANKED   = "23d2c4c62ee0599ea64dc85be8da75b5c6fe52f57c2af6bc41da62f21383cce9"
-OUT_DIR = "results_v2"
+OUT_DIR = f"{ROOT}/results/rerun/campaign"  # keeps the shipped records in results/ intact
 
 def paths(stub, banked=False):
     """

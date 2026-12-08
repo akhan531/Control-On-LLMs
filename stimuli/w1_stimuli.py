@@ -32,6 +32,7 @@ Blind belief, m = 2, uniform prior, k identical POSITIVE reports:
 
 from fractions import Fraction
 import hashlib
+from pathlib import Path
 import json
 
 # ---------------------------------------------------------------- parameters
@@ -277,7 +278,7 @@ def build():
     return stimuli
 
 
-def freeze(path="w1_stimuli.json"):
+def freeze(path=str(Path(__file__).resolve().parent / "w1_stimuli.json")):
     stimuli = build()
     payload = {
         "task": "2.4 / silence probe v2 / W1 ceiling pre-test",

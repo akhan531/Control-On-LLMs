@@ -28,15 +28,16 @@ import hashlib
 import json
 import os
 import time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
-ROOT = "/Users/alikhan/Documents/GitHub/Control-On-LLMs"
+ROOT = Path(__file__).resolve().parents[1]  # repository root
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-STIM = f"{ROOT}/scratch_2_4c/example_2/arith_d0_stimuli.json"
+STIM = f"{ROOT}/stimuli/arith_d0_stimuli.json"
 SHA = "028d9be8f4809ecbdebf645a520ffaf4344e386d4fe9e75a809aea4dc60751d0"
-OUT_DIR = f"{ROOT}/scratch_2_4c/example_2/results_arith_d0"
+OUT_DIR = f"{ROOT}/results/rerun/arith"  # keeps the shipped records in results/ intact
 
 DRAWS = 5
 SEEDS = (1, 2, 3, 4, 5)
